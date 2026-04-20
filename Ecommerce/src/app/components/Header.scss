@@ -1,0 +1,35 @@
+
+.header {
+  display: flex;
+  background-color: #fff;
+  height: 64px;
+  padding-left: 16px;
+  padding-right: 16px;
+  align-items: center;
+  flex-direction: row;
+
+  &__left {
+    display: flex;
+    flex-direction: row;
+
+  }
+  &__logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 500;
+    color: $primary;
+    margin-right: 32px;  
+  }
+  &__nav {
+    display: flex;
+    align-items: center;
+    @include font-secondary-16;
+      &-list {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        gap: 24px;
+      }
+  }
+}

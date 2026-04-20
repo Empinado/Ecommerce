@@ -1,0 +1,48 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  position: relative;
+  height: 100%;
+  overflow-y: scroll;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button,
+label {
+  cursor: pointer;
+}
+
+a {
+  outline: none;
+  text-decoration: none;
+  color: $secondary;
+}
+
+img {
+  width: 100%;
+}
+
+ul li {
+  list-style-type: none;
+
+}
+
+.center {
+  padding-left: calc(50% - 1440px / 2);
+  padding-right: calc(50% - 1440px / 2);
+}
