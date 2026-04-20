@@ -7,17 +7,18 @@
   padding-right: 16px;
   align-items: center;
   flex-direction: row;
-
+  justify-content: space-between;
+  margin-bottom: 32px;
   &__left {
     display: flex;
     flex-direction: row;
-
   }
   &__logo {
     display: flex;
     align-items: center;
     font-size: 24px;
     font-weight: 500;
+    line-height: 32px;
     color: $primary;
     margin-right: 32px;  
   }
@@ -31,5 +32,16 @@
         flex-direction: row;
         gap: 24px;
       }
+  }
+  &__right {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 16px;    
+    &-icon {
+      width: 20px;
+      height: 20px;
+      margin: 8px;
+    }
   }
 }

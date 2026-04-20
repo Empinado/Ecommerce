@@ -13,14 +13,15 @@ const navItems = [
     },
     {
         id: 3,
-        name: 'Laptops',
-        href: '/laptops',
+        name: 'Laptop',
+        href: '/laptop',
     },
 ]
+const cartIcon = 'src/assets/svg/cart.svg';
+const profileIcon = 'src/assets/svg/profile.svg';
 
 export default function Header() {
   return (
-    <div className="center">
       <header className="header">
         <div className="header__left">
         <a className="header__logo" href="/">TechStore</a>
@@ -33,7 +34,10 @@ export default function Header() {
             </ul>
         </nav>
         </div>
-      </header>
-    </div>
+        <div className="header__right">
+            <div className="header__right-icon" href={"/"}><img  src={cartIcon} alt="cart" /></div>
+            <div className="header__right-icon" href="/"><img  src={profileIcon} alt="profile" /></div>
+        </div>
+      </header>   
   )
 }
