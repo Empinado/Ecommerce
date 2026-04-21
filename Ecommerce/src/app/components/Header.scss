@@ -1,21 +1,24 @@
 
 .header {
-  display: flex;
-  background-color: #fff;
-  height: 64px;
-  padding-left: 32px;
-  padding-right: 32px;
-  align-items: center;
-  flex-direction: row;
-  justify-content: space-between;
-  margin-bottom: 32px;
+  width: 100%;
   position: sticky;
   top: 0;
   z-index: 100;
   transition: box-shadow 0.3s ease;
+  &__container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+    width: 100%;
+    background-color: #fff;
+    border-bottom: 1px solid $accent-bg;
+  }
   &__left {
     display: flex;
     flex-direction: row;
+    padding-left: 32px;
   }
   &__logo {
     display: flex;
@@ -41,7 +44,8 @@
     display: flex;
     align-items: center;
     flex-direction: row;
-    gap: 16px;    
+    gap: 16px;
+    padding-right: 32px;
     &-icon {
       width: 20px;
       height: 20px;

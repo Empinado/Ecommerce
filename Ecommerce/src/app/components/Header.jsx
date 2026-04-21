@@ -35,7 +35,8 @@ export default function Header() {
   }, [])
 
   return (
-      <header className={`header${isScrolled ? ' scrolled' : ''}`}>
+      <header className= {`header${isScrolled ? ' scrolled' : ''}`}>
+        <div className="header__container center">
         <div className="header__left">
         <a className="header__logo" href="/">TechStore</a>
         <nav className="header__nav">
@@ -50,6 +51,7 @@ export default function Header() {
         <div className="header__right">
             <div className="header__right-icon" href={"/"}><img  src={cartIcon} alt="cart" /></div>
             <div className="header__right-icon" href="/"><img  src={profileIcon} alt="profile" /></div>
+        </div>
         </div>
       </header>   
   )
