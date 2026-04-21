@@ -1,0 +1,28 @@
+.product-sort {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 42px;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 24px;
+  .product-sort__text {
+    @include font-text-16;
+  }
+  .product-sort__title {
+    @include label-14;
+  }
+  .product-sort__select {
+    height: 42px;
+    width: 176px;
+    border-radius: 10px;
+    border: 1px solid $accent-bg;
+    padding: 12px;
+    appearance: none; 
+    background-image: url('../../assets/svg/arrow-down.svg');
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 8px;
+    background-color: $bg;
+  }
+}

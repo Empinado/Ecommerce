@@ -46,3 +46,13 @@ ul li {
   padding-left: calc(50% - 1440px / 2);
   padding-right: calc(50% - 1440px / 2);
 }
+
+.content {
+  display: flex;
+  flex-direction: row;
+  margin: 32px;
+  &__main {
+    width: 100%;
+    margin-left: 24px;
+  }
+}

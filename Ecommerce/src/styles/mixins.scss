@@ -28,6 +28,13 @@
   color: $primary;
 }
 
+@mixin h-3{
+  font-family: Inter;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 27px;
+  letter-spacing: 0px;  
+}
 @mixin label-16{
   font-family: Inter;
   font-weight: 500;
@@ -37,6 +44,32 @@
   color: $primary;
   }
 
+@mixin label-14{
+  font-family: Inter;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  color: $primary;
+  }
+
+@mixin paragraph-14 {
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+}
+
+@mixin font-text-16 {
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  color: $secondary;
+}
+
 @mixin font-button-16 {
   font-weight: 500;
   font-size: 16px;
@@ -44,4 +77,21 @@
   letter-spacing: 0px;
   text-align: center;
   color: $button-text;
+}
+
+@mixin font-secial-12 {
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+}
+
+@mixin font-price-20 {
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0px;
+
 }

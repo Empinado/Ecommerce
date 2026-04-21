@@ -3,8 +3,8 @@
   display: flex;
   background-color: #fff;
   height: 64px;
-  padding-left: 16px;
-  padding-right: 16px;
+  padding-left: 32px;
+  padding-right: 32px;
   align-items: center;
   flex-direction: row;
   justify-content: space-between;
@@ -46,6 +46,7 @@
       width: 20px;
       height: 20px;
       margin: 8px;
+      cursor: pointer;
     }
   }
   &.scrolled {
