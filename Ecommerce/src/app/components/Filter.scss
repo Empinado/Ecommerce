@@ -5,4 +5,43 @@
   border-radius: 10px;
   border: 1px solid #0000001A;
   margin-bottom: 16px;
+  gap: 24px;
+  width: 256px;
+  .filter__title {
+    @include h-2;
+    margin-bottom: 8px;
+  }
+  .filter__item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .filter__label {
+    @include label-16;
+  }
+  .filter__select {
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid $accent-bg;
+    padding: 12px;
+    appearance: none; 
+    background-image: url('../../assets/svg/arrow-down.svg');
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 8px;
+    background-color: $bg;
+  }
+  .filter__price-range {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+  }
+  .filter__price-range-input {
+    width: 100%;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid $accent-bg;
+    padding: 12px;
+    background-color: $bg;
+  }
 }

@@ -1,11 +1,10 @@
 import Header from '../components/Header'
-import Filter from '../components/Filter'
-
+import SideBar from '../components/SideBar'
 export default function Home() {
   return (
     <div className="center">
       <Header />
-      <Filter />
+      <SideBar />
     </div>
   )
 }

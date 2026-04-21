@@ -1,0 +1,53 @@
+.deal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: $linear-gradient;
+  color: $text-white;
+  padding: 16px;
+  border-radius: 10px;
+  position: relative;
+  &__title {
+    display: flex;
+    flex-direction: row;
+    font-family: Inter;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 18px;
+    line-height: 27px;
+    letter-spacing: 0px;
+    margin-bottom: 8px;
+    background-image: url('../../assets/svg/watch.svg');
+    background-repeat: no-repeat;
+    background-position: top 3.5px left 0 ;
+    background-size: 20px;
+    padding-left: 28px;
+    align-items: center;
+  }
+  &__text{
+    font-family: Inter;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+  }
+  &__cross {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 16px;
+    right: 16px;
+  }
+  &__time {
+    position: absolute;
+    bottom: 12px;
+    right: 40px;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 28px;
+    letter-spacing: 0px;
+    color: $text-white;
+
+    }
+}

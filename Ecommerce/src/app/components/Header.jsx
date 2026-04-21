@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import './Header.scss'
 
 const navItems = [
@@ -21,8 +22,20 @@ const cartIcon = 'src/assets/svg/cart.svg';
 const profileIcon = 'src/assets/svg/profile.svg';
 
 export default function Header() {
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 0)
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
-      <header className="header">
+      <header className={`header${isScrolled ? ' scrolled' : ''}`}>
         <div className="header__left">
         <a className="header__logo" href="/">TechStore</a>
         <nav className="header__nav">
