@@ -22,6 +22,7 @@ const cartIcon = 'src/assets/svg/cart.svg';
 const profileIcon = 'src/assets/svg/profile.svg';
 
 export default function Header() {
+  const [activeNavId, setActiveNavId] = useState(navItems[0].id)
   const [isScrolled, setIsScrolled] = useState(false)
 
   useEffect(() => {
@@ -41,10 +42,20 @@ export default function Header() {
         <a className="header__logo" href="/">TechStore</a>
         <nav className="header__nav">
             <ul className="header__nav-list">
-                {navItems.map((item) =>
-                    (<li key ={item.id}>
-                        <a href={item.href}>{item.name}</a>
-                    </li>))}
+                {navItems.map((item) => (
+                    <li key={item.id}>
+                        <a
+                          href={item.href}
+                          className={item.id === activeNavId ? 'active' : undefined}
+                          onClick={(e) => {
+                            e.preventDefault()
+                            setActiveNavId(item.id)
+                          }}
+                        >
+                          {item.name}
+                        </a>
+                    </li>
+                ))}
             </ul>
         </nav>
         </div>

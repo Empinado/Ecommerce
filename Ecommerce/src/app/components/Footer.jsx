@@ -52,7 +52,7 @@ export default function Footer() {
           <p className="footer__section-description">Subscribe for exclusive deals</p>
           <div className="footer__section-input-container">
             <input className="footer__section-input" type="email" placeholder="Email" />
-            <Button children="Subscribe" onClick={() => console.log('Subscribe')} />
+            <button className="button__subscribe" onClick={() => console.log('Subscribe')}>Subscribe</button>
           </div>
         </section>
           </div>

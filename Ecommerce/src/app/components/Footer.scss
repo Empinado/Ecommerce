@@ -1,24 +1,37 @@
 .footer {  
   border-top: 1px solid $accent-bg;
   width: 100%;
+  margin-top: auto;
 }
 .footer__container {
     display: flex;
     flex-direction: column;
     margin: 32px;
     gap: 32px;
-
+    @media screen and (max-width: 1024px) {
+      margin: 24px;
+    }
   }
   .footer__section-top {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    @media screen and (max-width: 1024px) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 32px;
+    }
+    @media screen and (max-width: 640px) {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
   }
   .footer__section {
     position: relative;
     display: flex;
     flex-direction: column;
-    min-width: 320px;
   }
   .footer__section-title {
     @include h-2;
@@ -42,7 +55,7 @@
     color: $secondary;
   }
   .footer__section-input {
-    width: 231px;
+    width: 100%;
     height: 40px;
     border-radius: 10px;
     border: 1px solid $accent-bg;
@@ -55,4 +68,11 @@
     padding-bottom: 32px;
     border-top: 1px solid $accent-bg;
   }
-  
+  .button__subscribe {
+    width: 103px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: $accent;
+    padding: 8px 12px;
+    @include font-button-16;
+  }

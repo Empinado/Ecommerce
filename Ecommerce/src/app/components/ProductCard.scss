@@ -2,14 +2,24 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 262px;
-    height: 454px;
+    width: 100%;
+    height: auto;
     border: 1px solid $accent-bg;
     border-radius: 10px;
-    border-width: 1px;
     overflow: hidden;
+    @media screen and (max-width: 640px) {
+        
+    }
+    .product-card__media {
+        position: relative;
+        flex-shrink: 0;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+    }
+
     .product-card__heart {
         position: absolute;
+        z-index: 2;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -20,21 +30,45 @@
         border-radius: 10px;
         cursor: pointer;
         background-color: #FFFFFFE5;
+        transition: background-color 0.3s ease;
+        border: none;
+        &--favorite {
+            background-color: $special-offer;
+        }
         & img {
             width: 16px;
             height: 16px;
         }
+        &-icon{
+            stroke: $primary;
+            &--favorite {
+                stroke: #fff;
+                fill: #fff;
+            }
+        }
     }
     .product-card__image {
-        height: 260px;
-        width: 260px;
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
         object-fit: cover;
+        animation: product-card-image-fade 0.28s ease;
+    }
+
+    @keyframes product-card-image-fade {
+        from {
+            opacity: 0.72;
+        }
+        to {
+            opacity: 1;
+        }
     }
     .product-card__content {
         padding: 16px;
     }
     .product-card__special-offer {
         position: absolute;
+        z-index: 2;
         top: 8px;
         left: 8px;
         @include font-secial-12;
@@ -52,18 +86,107 @@
         color: $primary;
         height: 48px;
         margin-bottom: 8px;
+        line-clamp: 2;
     }
     .product-card__price {
         @include font-price-20;
         color: $primary;
         margin-bottom: 12px;
     }
-    .product-card__swipe {
+    .product-card__arrows {
         position: absolute;
-        top: 240px;
-        right: 43%;
-        width: 40px;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px;
+        pointer-events: none;
+    }
+
+    .product-card__arrow {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border: none;
+        border-radius: 50%;
+        background: $text-white;
+        color: $primary;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    &:hover .product-card__arrow {
+        opacity: 1;
+    }
+
+    .product-card__photo-dots {
+        position: absolute;
+        z-index: 1;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .product-card__dot {
+        display: block;
         height: 6px;
-        
+        min-width: 6px;
+        width: 6px;
+        padding: 0;
+        border: none;
+        border-radius: 999px;
+        background: #fff;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition:
+            width 0.3s ease,
+            background-color 0.3s ease,
+            min-width 0.3s ease;
+    }
+
+    .product-card__dot--active {
+        width: 22px;
+        min-width: 22px;
+        background: $primary;
+    }
+
+    .product-card__cart {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .product-card__cart-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #fff;
+        cursor: pointer;
+        border: none;
+        background: #ECEEF2;
+    }
+
+    .product-card__cart-count {
+        flex: 1;
+        text-align: center;
+        @include paragraph-14;
+    }
+
+    .product-card__cart-btn-2 {
+        background-color: #030213;
     }
 }

@@ -7,6 +7,9 @@
   margin-bottom: 16px;
   gap: 24px;
   width: 256px;
+  @media screen and (max-width: 1024px) {
+    width: 100%;
+  }
   .filter__title {
     @include h-2;
     margin-bottom: 8px;

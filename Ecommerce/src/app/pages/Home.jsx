@@ -10,7 +10,7 @@ const tvProducts = products.filter((p) => p.category === 'tv')
 export default function Home() {
   return (
     <div>
-      <Header />
+    <Header />
     <div className="center">
       <div className="content">
       <SideBar />
