@@ -3,7 +3,6 @@ import Button from './Button'
 import { useState } from 'react'
 
 export default function ProductCard({ product }) {
-  if (!product) return null
 
   const images = product.images ?? []
   const hasMultipleImages = images.length > 1
@@ -23,6 +22,9 @@ export default function ProductCard({ product }) {
   const addFirst = () => setInCart(1)
   const increment = () => setInCart((n) => n + 1)
   const decrement = () => setInCart((n) => (n <= 1 ? 0 : n - 1))
+
+  if (!product) return null
+  else {
   return (
     <article className="product-card">
       <div className="product-card__media">
@@ -68,7 +70,7 @@ export default function ProductCard({ product }) {
                 type="button"
                 className="product-card__arrow product-card__arrow--prev"
                 onClick={goPrev}
-                aria-label="Предыдущее фото"
+                aria-label="previous photo"
               >
                 <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M5.83325 10.8333L0.833252 5.83334L5.83325 0.833336" stroke="#0A0A0A" strokeWidth="1.66667"  strokeLinecap="round" strokeLinejoin="round"/>
@@ -79,7 +81,7 @@ export default function ProductCard({ product }) {
                 type="button"
                 className="product-card__arrow product-card__arrow--next"
                 onClick={goNext}
-                aria-label="Следующее фото"
+                aria-label="next photo"
               >
                 <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M0.833252 10.8333L5.83325 5.83334L0.833252 0.833336" stroke="#0A0A0A" strokeWidth="1.66667" strokeLinecap="round" strokeLinejoin="round"/>
@@ -89,7 +91,7 @@ export default function ProductCard({ product }) {
             <div
               className="product-card__photo-dots"
               role="tablist"
-              aria-label="Слайды изображения"
+              aria-label="image slides"
             >
               {images.map((_, i) => (
                 <button
@@ -125,7 +127,7 @@ export default function ProductCard({ product }) {
             type="button"
             className="product-card__cart-btn"
             onClick={decrement}
-            aria-label="Убрать один из корзины"
+            aria-label="Remove one from cart"
           >
             <svg width="11" height="2" viewBox="0 0 11 2" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M0.666504 0.666687H9.99984" stroke="#030213" strokeWidth="1.33333" strokeLinecap="round"   strokeLinejoin="round"/>
@@ -136,7 +138,7 @@ export default function ProductCard({ product }) {
             type="button"
             className="product-card__cart-btn product-card__cart-btn-2"
             onClick={increment}
-            aria-label="Добавить ещё один"
+            aria-label="Add one more"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M3.3335 8H12.6668" stroke="white" strokeWidth="1.33333" strokeLinecap="round" strokeLinejoin="round"/>
