@@ -65,7 +65,7 @@ export default function ProductCard({ product }) {
 
         {hasMultipleImages ? (
           <>
-            <div className="product-card__arrows" aria-hidden="true">
+            <div className="product-card__arrows">
               <button
                 type="button"
                 className="product-card__arrow product-card__arrow--prev"
@@ -151,4 +151,5 @@ export default function ProductCard({ product }) {
      
     </article>
   )
+}
 }
