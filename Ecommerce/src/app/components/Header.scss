@@ -63,6 +63,14 @@
         align-items: center;
         flex-direction: row;
         gap: 24px;
+        & li button {
+          border: none;
+          background: none;
+          font: inherit;
+          color: inherit;
+          cursor: pointer;
+          padding: 0;
+        }
         @media screen and (max-width: 640px) {
           width: 100%;
           justify-content: space-between;
@@ -73,12 +81,18 @@
             justify-content: center;
             height: 42px;
             align-items: center;
-            & a {
+            & a,
+            & button {
               height: 100%;
               display: flex;
               width: 100%;
               justify-content: center;
               align-items: center;
+              border: none;
+              background: none;
+              font: inherit;
+              color: inherit;
+              cursor: pointer;
             }
           }
         }
@@ -103,6 +117,27 @@
       margin: 8px;
       cursor: pointer;
     }
+    &-icon--cart {
+      position: relative;
+      padding: 0;
+      border: none;
+      background: transparent;
+    }
+  }
+  &__cart-badge {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: $special-offer;
+    color: $text-white;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 16px;
+    text-align: center;
   }
   &.scrolled {
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);

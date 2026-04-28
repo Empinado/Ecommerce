@@ -1,6 +1,6 @@
-import Home from './pages/Home.jsx'
+import Container from './Container.jsx'
 import './App.scss'
 
 export default function App() {
-  return <Home />
+  return <Container />
 }
