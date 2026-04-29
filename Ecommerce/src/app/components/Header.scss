@@ -26,7 +26,7 @@
   &__left {
     display: flex;
     flex-direction: row;
-    padding-left: 32px;
+    width: 100%;
     @media screen and (max-width: 640px) {
       order: 1;
       border-top: 1px solid $accent-bg;
@@ -34,6 +34,9 @@
       padding-left: 0;
       width: 100%;
       height: 66px;
+    }
+    &.hidden {
+      display: none;
     }
   }
   &__logo {
@@ -44,17 +47,18 @@
     line-height: 32px;
     color: $primary;
     margin-right: 32px;
+    margin-left: 32px;
     @media screen and (max-width: 640px) {
       position: absolute;
       top: 18px;
       left: 16px;
+      overflow: visible;
+      margin-left: 0;
     }
   }
   &__nav {
     display: flex;
     align-items: center;
-
-    @include font-secondary-16;
     @media screen and (max-width: 640px) {
       width: 100%;
     }
@@ -67,24 +71,37 @@
           width: 100%;
           justify-content: space-between;
           gap: 16px;
-          & li {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            height: 42px;
-            align-items: center;
-            & a {
-              height: 100%;
-              display: flex;
-              width: 100%;
-              justify-content: center;
-              align-items: center;
-            }
+        }
+        &-item {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          height: 42px;
+          align-items: center;
+        }
+        &-btn {
+          display: flex;
+          align-items: center;
+          width: 100%;
+          height: 100%;
+          justify-content: center;
+          border: none;
+          background: none;
+          cursor: pointer;
+          @include font-secondary-16;
+          color: $secondary;
+        }
+        &-btn.active {
+          color: $primary;
+          @media screen and (max-width: 640px) {
+            border-bottom: 2px solid $primary;
           }
         }
-      }
-    
-  }
+      }     
+    }
+  
+
+
   &__right {
     display: flex;
     align-items: center;
@@ -103,14 +120,33 @@
       margin: 8px;
       cursor: pointer;
     }
+    &-icon--cart {
+      position: relative;
+      padding: 0;
+      border: none;
+      background: transparent;
+    }
+  }
+  &__cart-badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: -10px;
+    right: -10px;
+    width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border-radius: 50%;
+    background: #030213;
+    color: $text-white;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 16px;
   }
   &.scrolled {
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
   }
-}
-.active {
-  color: $primary;
-  @media screen and (max-width: 640px) {
-    border-bottom: 2px solid $primary;
-  }
+
+
 }
