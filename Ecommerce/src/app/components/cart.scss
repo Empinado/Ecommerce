@@ -53,6 +53,8 @@
         width: auto;
         justify-content: space-between;
         &-thumb{
+            border-radius: 10px;
+            overflow: hidden;
             img{
                 display: block;
                 aspect-ratio: 1 / 1;
