@@ -32,8 +32,7 @@ export default function Header({ pageType, setPageType, cart, setCart: _setCart 
   return (
     <header className={`header${isScrolled ? ' scrolled' : ''}`}>
       <div className="header__container center">
-        <div className="header__left">
-          <a
+      <a
             className="header__logo"
             href="/"
             onClick={(e) => {
@@ -43,6 +42,8 @@ export default function Header({ pageType, setPageType, cart, setCart: _setCart 
           >
             TechStore
           </a>
+        <div className={`header__left ${pageType === 'cart' ? 'hidden' : ''}`}
+        >
           <nav className="header__nav">
             <ul className="header__nav-list">
               {navItems.map((item) => (

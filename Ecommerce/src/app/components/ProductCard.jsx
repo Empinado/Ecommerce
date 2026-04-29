@@ -2,15 +2,15 @@ import './ProductCard.scss'
 import Button from './Button'
 import { useState } from 'react'
 
-export default function ProductCard({ product }) {
-
-  const images = product.images ?? []
+export default function ProductCard({ product, cart = {}, setCart }) {
+  const images = product?.images ?? []
   const hasMultipleImages = images.length > 1
   const [imageIndex, setImageIndex] = useState(0)
   const currentSrc = images[imageIndex] ?? images[0]
-
   const [isFavorite, setIsFavorite] = useState(false)
-  const [inCart, setInCart] = useState(0)
+
+  const productId = product?.id
+  const inCart = productId != null ? cart[productId] ?? 0 : 0
 
   const goPrev = () => {
     setImageIndex((i) => (i - 1 + images.length) % images.length)
@@ -19,12 +19,37 @@ export default function ProductCard({ product }) {
     setImageIndex((i) => (i + 1) % images.length)
   }
 
-  const addFirst = () => setInCart(1)
-  const increment = () => setInCart((n) => n + 1)
-  const decrement = () => setInCart((n) => (n <= 1 ? 0 : n - 1))
+  const addFirst = () => {
+    if (!product) return
+    setCart((prev) => ({ ...prev, [product.id]: 1 }))
+  }
 
-  if (!product) return null
-  else {
+  const increment = () => {
+    if (!product) return
+    setCart((prev) => ({
+      ...prev,
+      [product.id]: (prev[product.id] ?? 0) + 1,
+    }))
+  }
+
+  const decrement = () => {
+    if (!product) return
+    setCart((prev) => {
+      const next = { ...prev }
+      const current = next[product.id] ?? 0
+      if (current <= 1) {
+        delete next[product.id]
+        return next
+      }
+      next[product.id] = current - 1
+      return next
+    })
+  }
+
+  if (!product) {
+    return null
+  }
+
   return (
     <article className="product-card">
       <div className="product-card__media">
@@ -73,9 +98,14 @@ export default function ProductCard({ product }) {
                 aria-label="previous photo"
               >
                 <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M5.83325 10.8333L0.833252 5.83334L5.83325 0.833336" stroke="#0A0A0A" strokeWidth="1.66667"  strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M5.83325 10.8333L0.833252 5.83334L5.83325 0.833336"
+                    stroke="#0A0A0A"
+                    strokeWidth="1.66667"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
-
               </button>
               <button
                 type="button"
@@ -84,7 +114,13 @@ export default function ProductCard({ product }) {
                 aria-label="next photo"
               >
                 <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0.833252 10.8333L5.83325 5.83334L0.833252 0.833336" stroke="#0A0A0A" strokeWidth="1.66667" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M0.833252 10.8333L5.83325 5.83334L0.833252 0.833336"
+                    stroke="#0A0A0A"
+                    strokeWidth="1.66667"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </button>
             </div>
@@ -113,43 +149,56 @@ export default function ProductCard({ product }) {
         ) : null}
       </div>
       <div className="product-card__content">
-      <p className="product-card__make">{product.make}</p>
-      <h3 className="product-card__model">{product.model}</h3>
-      <p className="product-card__price">
-        $
-        {product.price.toLocaleString('en-US')}
-      </p>
-      {inCart === 0 ? (
-        <Button onClick={addFirst}>Add to Cart</Button>
-      ) : (
-        <div className="product-card__cart">
-          <button
-            type="button"
-            className="product-card__cart-btn"
-            onClick={decrement}
-            aria-label="Remove one from cart"
-          >
-            <svg width="11" height="2" viewBox="0 0 11 2" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M0.666504 0.666687H9.99984" stroke="#030213" strokeWidth="1.33333" strokeLinecap="round"   strokeLinejoin="round"/>
-            </svg>
-          </button>
-          <span className="product-card__cart-count">{inCart} in cart</span>
-          <button
-            type="button"
-            className="product-card__cart-btn product-card__cart-btn-2"
-            onClick={increment}
-            aria-label="Add one more"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3.3335 8H12.6668" stroke="white" strokeWidth="1.33333" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M8 3.33331V12.6666" stroke="white" strokeWidth="1.33333" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>    
-          </button>
-        </div>
-      )}
+        <p className="product-card__make">{product.make}</p>
+        <h3 className="product-card__model">{product.model}</h3>
+        <p className="product-card__price">${product.price.toLocaleString('en-US')}</p>
+        {inCart === 0 ? (
+          <Button onClick={addFirst}>Add to Cart</Button>
+        ) : (
+          <div className="product-card__cart">
+            <button
+              type="button"
+              className="product-card__cart-btn"
+              onClick={decrement}
+              aria-label="Remove one from cart"
+            >
+              <svg width="11" height="2" viewBox="0 0 11 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M0.666504 0.666687H9.99984"
+                  stroke="#030213"
+                  strokeWidth="1.33333"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <span className="product-card__cart-count">{inCart} in cart</span>
+            <button
+              type="button"
+              className="product-card__cart-btn product-card__cart-btn-2"
+              onClick={increment}
+              aria-label="Add one more"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M3.3335 8H12.6668"
+                  stroke="white"
+                  strokeWidth="1.33333"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M8 3.33331V12.6666"
+                  stroke="white"
+                  strokeWidth="1.33333"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        )}
       </div>
-     
     </article>
   )
-}
 }

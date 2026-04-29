@@ -15,7 +15,7 @@ export default function Container() {
         cart={cart}
         setCart={setCart}
       />
-      <div className="app-layout__main">
+      <div className="app-layout__main center">
         <Content
           pageType={pageType}
           setPageType={setPageType}
