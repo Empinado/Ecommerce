@@ -46,12 +46,10 @@ export default function Header({ pageType, setPageType, cart, setCart: _setCart 
           <nav className="header__nav">
             <ul className="header__nav-list">
               {navItems.map((item) => (
-                <li key={item.id}>
+                <li className="header__nav-list-item" key={item.id}>
                   <button
                     type="button"
-                    className={
-                      pageType === item.page ? 'active' : undefined
-                    }
+                    className={`header__nav-list-btn ${pageType === item.page ? 'active' : ''}`}
                     onClick={() => setPageType(item.page)}
                   >
                     {item.name}
