@@ -1,4 +1,4 @@
-export const products = [
+const baseProducts = [
   {
     "id": 1,
     "category": "tv",
@@ -294,4 +294,12 @@ export const products = [
     "isSpecialOffer": true,
     "brand": "Acer"
   }
-];
+]
+
+export const products = [
+  ...baseProducts,
+  ...baseProducts.map((product, index) => ({
+    ...product,
+    id: baseProducts.length + index + 1,
+  })),
+]
