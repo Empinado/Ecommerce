@@ -42,9 +42,9 @@ export default function Deal() {
   }, [timeLeft])
 
   const isExpired = timeLeft === 0
-  const stopButtonText = isRunning ? 'стоп' : 'возобновить'
+  const stopButtonText = isRunning ?  'Stop' : 'Continue'
   const timeLabel = useMemo(
-    () => (isExpired ? 'таймер истёк' : formatTime(timeLeft)),
+    () => (isExpired ? 'Timer expired' : formatTime(timeLeft)),
     [isExpired, timeLeft],
   )
 
@@ -63,18 +63,21 @@ export default function Deal() {
       <p className="deal__text">
         Register now to unlock exclusive offers and <br /> discounts
       </p>
-      <p className="deal__text">Offer expires in:</p>
+      <div className="deal__time-container">
+        <p className="deal__text">Offer expires in:</p>
+        <div className={`deal__time ${isExpired ? 'deal__time--expired' : ''}`}>{timeLabel}</div> 
+      </div>
       <button
         type="button"
         onClick={() => setIsVisible(false)}
         className="deal__cross"
         aria-label="Close deal"
       >
-        <img src={cross} alt="" />
+        <img src={cross} alt="cross" />
       </button>
-      <div className="deal__time">{timeLabel}</div>
-      <div style={{ display: 'flex', gap: '8px', marginTop: '16px' }}>
+      <div className='deal__buttons'>
         <button
+          className='deal__buttons-button'
           type="button"
           onClick={() => setIsRunning((previous) => !previous)}
           disabled={isExpired}
@@ -82,11 +85,12 @@ export default function Deal() {
           {stopButtonText}
         </button>
         <button
+          className={`deal__buttons-button ${isExpired ? 'deal__buttons-button--expired' : ''}`}
           type="button"
           onClick={handleRestart}
-          style={isExpired ? { fontWeight: 700 } : undefined}
+          disabled={!isExpired}
         >
-          рестарт
+          Restart
         </button>
       </div>
     </div>

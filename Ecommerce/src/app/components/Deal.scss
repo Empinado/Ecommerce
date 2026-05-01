@@ -6,7 +6,11 @@
   color: $text-white;
   padding: 16px;
   border-radius: 10px;
-  position: relative;
+  &__time-container {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+  }
   &__title {
     display: flex;
     flex-direction: row;
@@ -38,16 +42,54 @@
     height: 20px;
     top: 16px;
     right: 16px;
+    border: none;
+    background: none;
   }
   &__time {
-    position: absolute;
-    bottom: 12px;
-    right: 40px;
+    margin-left: auto;
     font-weight: 700;
     font-size: 18px;
     line-height: 28px;
     letter-spacing: 0px;
     color: $text-white;
-
+    top: -3px;
+    right: 12px;
+    position: absolute;
+    &--expired {
+      font-weight: 400;
+      font-size: 14px;
     }
+  }
+  &__buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    justify-content: center;
+    &-button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 120px;
+      padding: 12px;
+      height: 40px;
+      border-radius: 10px;
+      border: none;
+      background-color: $accent;
+      @include font-button-16;
+      &--expired {
+        outline: 1px solid $text-white;
+        outline-offset: -1px;
+        background-color: transparent;
+        color: $text-white;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0px;
+      }
+      &:disabled {
+        cursor: not-allowed;
+        background: $accent-bg;
+      }
+    }
+  }
 }
